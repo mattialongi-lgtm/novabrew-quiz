@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaBrew Style Preview - Bold</title>
+  <style>
+    :root {
+      --bg: radial-gradient(circle at top, #4d2b1f 0%, #1b120f 58%, #120b09 100%);
+      --panel: rgba(38, 22, 18, 0.88);
+      --text: #f7ead8;
+      --muted: #d1b79f;
+      --accent: #f1b04c;
+      --outline: rgba(255, 221, 181, 0.12);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(840px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--outline);
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -30% auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(241, 176, 76, 0.35), transparent 65%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 0.95;
+      max-width: 10ch;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      max-width: 56ch;
+      line-height: 1.6;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .answer {
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 248, 239, 0.06);
+      border: 1px solid rgba(255, 220, 180, 0.16);
+      min-height: 120px;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .answer:hover {
+      transform: translateY(-3px);
+      border-color: rgba(241, 176, 76, 0.8);
+      background: rgba(255, 248, 239, 0.1);
+    }
+
+    .answer strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffd896;
+    }
+
+    @media (max-width: 720px) {
+      .answers { grid-template-columns: 1fr; }
+      .card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">NovaBrew Preview / Bold</div>
+    <h1>Pick the energy you bring into a room.</h1>
+    <p>A premium, high-contrast look with dramatic lighting, strong typography, and an upscale coffee-bar mood.</p>
+    <section class="answers">
+      <div class="answer"><strong>Command the room</strong>You arrive with a plan and everyone feels it.</div>
+      <div class="answer"><strong>Keep it effortless</strong>You are polished, grounded, and easy to trust.</div>
+      <div class="answer"><strong>Make it warm</strong>You turn any space into something comforting.</div>
+      <div class="answer"><strong>Shake things up</strong>You spot the unexpected angle and go there first.</div>
+    </section>
+  </main>
+</body>
+</html>
